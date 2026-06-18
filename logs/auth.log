@@ -1,0 +1,14 @@
+{"timestamp":"2026-06-18T18:24:24.827Z","event":"login_attempt","username":"caiiru","remoteAddress":"::ffff:127.0.0.1","userAgent":"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:151.0) Gecko/20100101 Firefox/151.0"}
+{"timestamp":"2026-06-18T18:24:25.310Z","event":"login_error","username":"caiiru","error":"Command failed: python3 /home/caiiru/Downloads/NAS_Faculdade/auth/pam_auth.py caiiru\nfree(): invalid pointer\n"}
+{"timestamp":"2026-06-18T18:24:27.156Z","event":"login_attempt","username":"caiiru","remoteAddress":"::ffff:127.0.0.1","userAgent":"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:151.0) Gecko/20100101 Firefox/151.0"}
+{"timestamp":"2026-06-18T18:24:27.339Z","event":"login_error","username":"caiiru","error":"Command failed: python3 /home/caiiru/Downloads/NAS_Faculdade/auth/pam_auth.py caiiru\nfree(): invalid pointer\n"}
+{"timestamp":"2026-06-18T18:24:30.228Z","event":"login_attempt","username":"caiiru","remoteAddress":"::ffff:127.0.0.1","userAgent":"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:151.0) Gecko/20100101 Firefox/151.0"}
+{"timestamp":"2026-06-18T18:24:30.411Z","event":"login_error","username":"caiiru","error":"Command failed: python3 /home/caiiru/Downloads/NAS_Faculdade/auth/pam_auth.py caiiru\nfree(): invalid pointer\n"}
+{"timestamp":"2026-06-18T19:43:36.453Z","event":"login_attempt","username":"admin_caiiru","remoteAddress":"::ffff:127.0.0.1","userAgent":"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:151.0) Gecko/20100101 Firefox/151.0"}
+{"timestamp":"2026-06-18T19:43:39.177Z","event":"pam_denied","username":"admin_caiiru","exitCode":1,"stderr":""}
+{"timestamp":"2026-06-18T19:43:39.177Z","event":"pam_result","username":"admin_caiiru","authenticated":false}
+{"timestamp":"2026-06-18T19:43:39.177Z","event":"login_rejected","username":"admin_caiiru","reason":"pam_failed"}
+{"timestamp":"2026-06-18T19:44:05.351Z","event":"login_attempt","username":"admin_caiiru","remoteAddress":"::ffff:127.0.0.1","userAgent":"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:151.0) Gecko/20100101 Firefox/151.0"}
+{"timestamp":"2026-06-18T19:44:08.528Z","event":"pam_denied","username":"admin_caiiru","exitCode":1,"stderr":""}
+{"timestamp":"2026-06-18T19:44:08.528Z","event":"pam_result","username":"admin_caiiru","authenticated":false}
+{"timestamp":"2026-06-18T19:44:08.528Z","event":"login_rejected","username":"admin_caiiru","reason":"pam_failed"}

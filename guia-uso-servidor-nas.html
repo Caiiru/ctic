@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia de Uso do Servidor NAS</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --border: #d1d5db;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 48px 56px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    h1, h2, h3 { line-height: 1.2; margin: 0 0 12px; }
+    h1 { font-size: 30px; color: var(--accent); }
+    h2 { font-size: 20px; margin-top: 28px; padding-bottom: 6px; border-bottom: 2px solid var(--accent-soft); }
+    h3 { font-size: 16px; margin-top: 18px; }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 12px 20px; padding: 0; }
+    li { margin: 6px 0; }
+    .meta {
+      margin: 18px 0 28px;
+      padding: 14px 16px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .callout {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
+      background: #f0fdfa;
+    }
+    .box {
+      margin: 14px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fcfcfd;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 6px;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: #f3f4f6;
+    }
+    code {
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.95em;
+      background: #f3f4f6;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    .small { font-size: 12px; color: var(--muted); }
+    .page-break { page-break-before: always; }
+    @media print {
+      body { padding: 36px 44px; }
+      .box, .meta, .callout { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Guia de Uso do Servidor NAS</h1>
+  <p>Este documento resume como iniciar, acessar e usar o servidor NAS presente neste projeto, além de explicar os motivos mais comuns de falha no login.</p>
+
+  <div class="meta">
+    <strong>Projeto:</strong> NAS_Faculdade<br />
+    <strong>Servidor:</strong> <code>server.js</code><br />
+    <strong>Interface web:</strong> <code>/login</code> e <code>/</code><br />
+    <strong>Porta padrão:</strong> <code>3000</code><br />
+    <strong>Raiz do NAS:</strong> <code>/srv/NAS_Assets</code> por padrão, ou valor definido em <code>NAS_PATH</code>
+    <br /><strong>Log de autenticação:</strong> <code>logs/auth.log</code>
+  </div>
+
+  <h2>1. Visão Geral</h2>
+  <p>O servidor expõe uma interface web para navegar em uma pasta compartilhada do NAS, abrir arquivos de texto, baixar itens, criar pastas, renomear, excluir e editar arquivos editáveis no navegador.</p>
+  <p>O acesso é restrito por autenticação PAM e por pertencimento a grupos autorizados no sistema operacional.</p>
+
+  <h2>2. Como iniciar o servidor</h2>
+  <div class="box">
+    <ul>
+      <li>Instale as dependências com <code>npm install</code>.</li>
+      <li>Execute o servidor com <code>npm start</code>.</li>
+      <li>Por padrão ele sobe em <code>http://0.0.0.0:3000</code>.</li>
+      <li>Se necessário, ajuste a pasta raiz do NAS com a variável <code>NAS_PATH</code>.</li>
+    </ul>
+  </div>
+
+  <h2>3. Como fazer login</h2>
+  <div class="callout">
+    O login usa o usuário e a senha do Samba/sistema. Depois da autenticação, o servidor verifica os grupos do usuário e só libera acesso se ele estiver em um dos grupos autorizados.
+  </div>
+  <table>
+    <tr>
+      <th>Campo</th>
+      <th>O que informar</th>
+    </tr>
+    <tr>
+      <td>Usuário</td>
+      <td>Nome de login válido do sistema/Samba.</td>
+    </tr>
+    <tr>
+      <td>Senha</td>
+      <td>Senha correspondente ao usuário informado.</td>
+    </tr>
+  </table>
+  <p>Após o login bem-sucedido, o navegador é redirecionado para a tela principal em <code>/</code>.</p>
+
+  <h2>4. Grupos autorizados</h2>
+  <p>O sistema aceita usuários que pertençam a pelo menos um dos grupos abaixo:</p>
+  <ul>
+    <li><code>admins</code></li>
+    <li><code>gestores</code></li>
+    <li><code>artistas</code></li>
+    <li><code>devs</code></li>
+    <li><code>som</code></li>
+  </ul>
+  <p>Se o usuário autentica corretamente, mas não pertence a esses grupos, o acesso é negado com mensagem de permissão insuficiente.</p>
+
+  <h2>5. Funcionalidades da interface</h2>
+  <ul>
+    <li><strong>Navegação de pastas:</strong> percorre a árvore de diretórios do NAS.</li>
+    <li><strong>Criar pasta:</strong> cria novos diretórios na localização atual.</li>
+    <li><strong>Renomear item:</strong> altera o nome de arquivos e pastas.</li>
+    <li><strong>Excluir item:</strong> remove arquivos e diretórios.</li>
+    <li><strong>Baixar item:</strong> faz download de arquivos ou compacta pastas para download.</li>
+    <li><strong>Editar conteúdo:</strong> permite editar apenas arquivos de texto reconhecidos pelo servidor.</li>
+  </ul>
+
+  <h2>6. Endpoints principais</h2>
+  <table>
+    <tr>
+      <th>Rota</th>
+      <th>Função</th>
+    </tr>
+    <tr>
+      <td><code>GET /login</code></td>
+      <td>Exibe a tela de login.</td>
+    </tr>
+    <tr>
+      <td><code>POST /api/auth/login</code></td>
+      <td>Autentica o usuário e cria a sessão.</td>
+    </tr>
+    <tr>
+      <td><code>POST /api/auth/logout</code></td>
+      <td>Encerra a sessão atual.</td>
+    </tr>
+    <tr>
+      <td><code>GET /api/auth/me</code></td>
+      <td>Retorna o usuário autenticado.</td>
+    </tr>
+    <tr>
+      <td><code>GET /api/nas</code></td>
+      <td>Lista o conteúdo da pasta atual.</td>
+    </tr>
+    <tr>
+      <td><code>POST /api/folders</code></td>
+      <td>Cria nova pasta.</td>
+    </tr>
+    <tr>
+      <td><code>PUT /api/items/rename</code></td>
+      <td>Renomeia arquivo ou pasta.</td>
+    </tr>
+    <tr>
+      <td><code>DELETE /api/items</code></td>
+      <td>Remove arquivo ou pasta.</td>
+    </tr>
+    <tr>
+      <td><code>GET /api/files/content</code></td>
+      <td>Lê conteúdo de arquivo de texto.</td>
+    </tr>
+    <tr>
+      <td><code>PUT /api/files/content</code></td>
+      <td>Salva alterações em arquivo de texto.</td>
+    </tr>
+    <tr>
+      <td><code>GET /api/download</code></td>
+      <td>Baixa arquivo ou pasta.</td>
+    </tr>
+  </table>
+
+  <div class="page-break"></div>
+
+  <h2>7. Motivos comuns para o login falhar</h2>
+  <div class="box">
+    <ul>
+      <li>Usuário ou senha incorretos.</li>
+      <li>Usuário sem permissão em nenhum dos grupos autorizados.</li>
+      <li>Usuário inválido por conter caracteres fora do padrão aceito.</li>
+      <li>Falha no serviço PAM ou no ambiente do sistema operacional.</li>
+      <li>Problema ao consultar os grupos do usuário no sistema.</li>
+    </ul>
+  </div>
+
+  <h2>8. Como verificar a tentativa de login</h2>
+  <div class="box">
+    <p>O servidor grava eventos de autenticação em <code>logs/auth.log</code>. Esse arquivo registra o usuário informado, o resultado do PAM e a decisão final do servidor, sem salvar a senha em texto puro.</p>
+    <p>Eventos úteis para diagnóstico:</p>
+    <ul>
+      <li><code>login_attempt</code>: tentativa recebida pelo servidor.</li>
+      <li><code>pam_result</code>: resultado da checagem com o PAM.</li>
+      <li><code>login_success</code>: login aceito e sessão criada.</li>
+      <li><code>login_rejected</code>: motivo da recusa.</li>
+      <li><code>login_error</code>: erro inesperado durante a autenticação.</li>
+    </ul>
+  </div>
+
+  <h2>9. Boas práticas de uso</h2>
+  <ul>
+    <li>Evite nomes de arquivos e pastas com <code>..</code> ou separadores de caminho.</li>
+    <li>Edite apenas arquivos de texto; arquivos binários não são suportados pelo editor web.</li>
+    <li>Use a tela de login em vez de acessar diretamente as rotas protegidas.</li>
+    <li>Se a sessão expirar, faça login novamente.</li>
+  </ul>
+
+  <h2>10. Resumo rápido</h2>
+  <div class="callout">
+    Abra <code>/login</code>, entre com usuário e senha válidos do Samba, confirme que o usuário pertence a um grupo autorizado e então use a interface principal para navegar, editar, baixar e organizar os arquivos do NAS.
+  </div>
+
+  <p class="small">Documento gerado para apoio ao uso do servidor NAS do projeto.</p>
+</body>
+</html>
